@@ -41,9 +41,9 @@ Validação de dados
 
 Integrantes do grupo: 
 João Artur Campelo Paiva: 1260112446
-Camille
-Naiane
-Luci
-Tatiane
+Camille Vieira Santos: 1260124757
+Naiane Alves de Souza: 1260126399
+Luci Cristina de Lima Contilio
+Tatiane Luiza Juvenancio da Silva
 
 Com isso, o desenvolvimento deste projeto possibilitou a aplicação prática dos conceitos fundamentais da linguagem C na resolução de um problema relacionado ao gerenciamento de estoque. O sistema demonstra como a programação pode contribuir para a organização de mercadorias, o controle de operações e a identificação da necessidade de reposição, atividades diretamente relacionadas à Engenharia de Produção.
