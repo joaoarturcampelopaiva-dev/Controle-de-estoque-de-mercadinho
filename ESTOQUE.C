@@ -109,3 +109,27 @@ do {
                     estoque[codigo - 1] = vender(estoque[codigo - 1], quantidade);
                 } else printf("Venda cancelada!\n");
                 break;
+            case 4:
+                total = 0;
+                reposicao = 0;
+                printf("\n===== RELATORIO =====\n");
+                for (i = 0; i < PRODUTOS; i++) {
+                    mostrarProduto(i + 1);
+                    printf(": %d - ", estoque[i]);
+                    classificar(estoque[i]);
+                    printf("\n");
+                    total += estoque[i];
+                    if (estoque[i] < MINIMO) reposicao++;
+                }
+                porcentagem = calcularPercentual(reposicao, PRODUTOS);
+                printf("Total: %d unidades\n", total);
+                printf("Produtos para reposicao: %d\n", reposicao);
+                printf("Percentual de reposicao: %.2f%%\n", porcentagem);
+                break;
+            case 0:
+                printf("Programa encerrado!\n");
+                break;
+        }
+    } while (opcao != 0);
+    return 0;
+}
