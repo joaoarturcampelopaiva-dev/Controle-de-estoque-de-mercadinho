@@ -47,3 +47,22 @@ int vender(int saldo, int quantidade) {
         return saldo;
     }
 }
+void classificar(int saldo) {
+    if (saldo == 0) printf("SEM ESTOQUE");
+    else if (saldo < MINIMO) printf("ESTOQUE BAIXO");
+    else printf("ESTOQUE NORMAL");
+}
+float calcularPercentual(int reposicao, int tipos) {
+    return (float) reposicao / tipos * 100;
+}
+int main(void) {
+    int estoque[PRODUTOS];
+    int i, opcao, codigo, quantidade, total, reposicao;
+    float porcentagem;
+    char resposta;
+    printf("===== ESTOQUE INICIAL =====\n");
+    for (i = 0; i < PRODUTOS; i++) {
+        mostrarProduto(i + 1);
+        printf(": ");
+        estoque[i] = lerNumero(0, MAXIMO);
+    }
