@@ -66,3 +66,46 @@ int main(void) {
         printf(": ");
         estoque[i] = lerNumero(0, MAXIMO);
     }
+do {
+        printf("\n===== MERCADINHO =====\n");
+        printf("1 - Consultar estoque\n");
+        printf("2 - Entrada de mercadorias\n");
+        printf("3 - Registrar venda\n");
+        printf("4 - Relatorio de estoque\n");
+        printf("0 - Encerrar programa\n");
+        printf("Opcao: ");
+        opcao = lerNumero(0, 4);
+        switch (opcao) {
+            case 1:
+                for (i = 0; i < PRODUTOS; i++) {
+                    printf("%d - ", i + 1);
+                    mostrarProduto(i + 1);
+                    printf(": %d unidades\n", estoque[i]);
+                }
+                break;
+            case 2:
+                printf("Codigo do produto (1 a 5): ");
+                codigo = lerNumero(1, PRODUTOS);
+                printf("Quantidade de entrada: ");
+                quantidade = lerNumero(1, MAXIMO);
+                estoque[codigo - 1] = adicionar(estoque[codigo - 1], quantidade);
+                break;
+            case 3:
+                printf("Codigo do produto (1 a 5): ");
+                codigo = lerNumero(1, PRODUTOS);
+                printf("Quantidade vendida: ");
+                quantidade = lerNumero(1, MAXIMO);
+                do {
+                    int c, valido = 1;
+                    printf("Confirmar venda (S/N)? ");
+                    if (scanf(" %c", &resposta) != 1) return 0;
+                    while ((c = getchar()) != '\n' && c != EOF) {
+                        if (c != ' ' && c != '\t') valido = 0;
+                    }
+                    if (!valido) resposta = '?';
+                } while (resposta != 'S' && resposta != 's' &&
+                         resposta != 'N' && resposta != 'n');
+                if (resposta == 'S' || resposta == 's') {
+                    estoque[codigo - 1] = vender(estoque[codigo - 1], quantidade);
+                } else printf("Venda cancelada!\n");
+                break;
