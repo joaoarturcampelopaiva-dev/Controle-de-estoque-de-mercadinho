@@ -20,3 +20,30 @@ int lerNumero(int minimo, int maximo) {
     } while (!valido);
     return numero;
 }
+void mostrarProduto(int codigo) {
+    switch (codigo) {
+        case 1: printf("Arroz"); break;
+        case 2: printf("Feijao"); break;
+        case 3: printf("Macarrao"); break;
+        case 4: printf("Leite"); break;
+        case 5: printf("Oleo"); break;
+    }
+}
+int adicionar(int saldo, int quantidade) {
+    if (saldo + quantidade <= MAXIMO) {
+        printf("Entrada registrada!\n");
+        return saldo + quantidade;
+    } else {
+        printf("Limite excedido!\n");
+        return saldo;
+    }
+}
+int vender(int saldo, int quantidade) {
+    if (quantidade <= saldo) {
+        printf("Venda registrada!\n");
+        return saldo - quantidade;
+    } else {
+        printf("Estoque insuficiente!\n");
+        return saldo;
+    }
+}
